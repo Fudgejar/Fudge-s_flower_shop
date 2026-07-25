@@ -1,0 +1,37 @@
+.burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.burst-layer__petal {
+  position: absolute;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    var(--color-rose) 0%,
+    var(--color-rose-deep) 70%,
+    transparent 100%
+  );
+  border-radius: 100% 0% 100% 0%;
+  box-shadow: 0 0 12px rgba(232, 164, 184, 0.35);
+  will-change: transform, opacity;
+}
+
+.burst-layer__heart {
+  position: absolute;
+  bottom: 0;
+  color: var(--color-rose);
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(232, 164, 184, 0.6));
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst-layer {
+    display: none;
+  }
+}

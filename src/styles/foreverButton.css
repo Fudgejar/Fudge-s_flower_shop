@@ -1,0 +1,58 @@
+.forever-button {
+  position: relative;
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  letter-spacing: var(--tracking-mid);
+  color: var(--color-void);
+  background: linear-gradient(135deg, var(--color-rose-deep), var(--color-rose), var(--color-gold));
+  isolation: isolate;
+  overflow: visible;
+  box-shadow: var(--glow-rose-soft), var(--shadow-ambient-sm);
+  animation: forever-pulse 2.6s ease-in-out infinite;
+  transition: transform var(--duration-fast) var(--ease-bloom);
+}
+
+.forever-button__label {
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+}
+
+.forever-button__glow {
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-gold));
+  filter: blur(14px);
+  opacity: 0.55;
+}
+
+.forever-button.is-triggered {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-rose), var(--color-lavender));
+}
+
+@keyframes forever-pulse {
+  0%,
+  100% {
+    box-shadow: var(--glow-rose-soft), var(--shadow-ambient-sm);
+  }
+  50% {
+    box-shadow: var(--glow-rose-strong), var(--shadow-ambient-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forever-button {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .forever-button {
+    padding: var(--space-sm) var(--space-md);
+  }
+}

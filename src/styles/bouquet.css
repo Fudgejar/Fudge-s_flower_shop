@@ -1,0 +1,192 @@
+.bouquet {
+  position: relative;
+  width: 100%;
+  /* Fixed height hata kar min-height di taake dynamic scrolling work kare */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-void-soft);
+  
+  /* Overflow settings for vertical scroll */
+  overflow-x: hidden;
+  overflow-y: auto;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Scroll karte waqt safe padding space */
+  padding: var(--space-xl) 0;
+}
+
+/* Custom Minimal Scrollbar (Dark Theme Friendly) */
+.bouquet::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bouquet::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bouquet::-webkit-scrollbar-thumb {
+  background: rgba(232, 164, 184, 0.25);
+  border-radius: 999px;
+}
+
+.bouquet::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 164, 184, 0.45);
+}
+
+.bouquet__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  max-width: 620px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: auto; /* Vertically center align jab height zyada ho */
+}
+
+@media (min-width: 768px) {
+  .bouquet__content {
+    max-width: 680px;
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+@media (min-width: 1200px) {
+  .bouquet__content {
+    max-width: 760px;
+  }
+}
+
+.bouquet__eyebrow {
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-pearl-dim);
+  margin-bottom: var(--space-2xs);
+}
+
+.bouquet__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 4vw + 1rem, 3.25rem);
+  color: var(--color-pearl);
+  text-shadow: 0 0 32px rgba(232, 164, 184, 0.2);
+  margin-bottom: var(--space-2xs);
+}
+
+.bouquet__note {
+  font-weight: 300;
+  color: var(--color-pearl-dim);
+  margin-bottom: var(--space-xs);
+}
+
+.bouquet-stage {
+  position: relative;
+  width: min(78vw, 460px);
+  height: clamp(380px, 58vh, 560px);
+  margin: 0 auto var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .bouquet-stage {
+    width: min(70vw, 520px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .bouquet-stage {
+    width: min(46vw, 560px);
+  }
+}
+
+@media (max-height: 640px) and (max-width: 900px) {
+  .bouquet-stage {
+    height: clamp(300px, 48vh, 440px);
+  }
+}
+
+.bouquet-arrangement {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: box-shadow 1.2s var(--ease-bloom);
+}
+
+/* Base Shadow Position Fix */
+.bouquet-arrangement::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0%;
+  width: 54%;
+  height: 6%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.3), transparent 72%);
+  transform: translateX(-50%) translateY(50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bouquet-arrangement--glow {
+  box-shadow: var(--glow-rose-strong), var(--glow-gold-soft);
+  animation: bouquet-glow-breathe 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes bouquet-glow-breathe {
+  0% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(1.12);
+  }
+}
+
+.bouquet-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.bouquet-sway {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 96%;
+  animation: bouquet-sway 5.5s ease-in-out infinite alternate;
+  animation-delay: var(--sway-delay, 3.5s);
+}
+
+@keyframes bouquet-sway {
+  0% {
+    transform: rotate(-1.4deg) translateX(-2px);
+  }
+  100% {
+    transform: rotate(1.4deg) translateX(2px);
+  }
+}
+
+.bouquet__back {
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mid);
+  color: var(--color-rose);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-bloom);
+  display: inline-block;
+  text-decoration: none;
+}
+
+.bouquet__back:hover {
+  border-color: var(--color-rose);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouquet-sway {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+.bouquet-wrap {
+  position: absolute;
+  bottom: -23%;
+  left: 50%;
+  width: min(58%, 300px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.bouquet-wrap__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}

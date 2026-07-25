@@ -1,0 +1,64 @@
+.flower {
+  position: absolute;
+  width: 4.6rem;
+  z-index: 3;
+  transform: translate(-50%, -70%) scale(var(--flower-scale, 1));
+  transform-origin: 50% 88%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+  transition: filter var(--duration-medium) var(--ease-bloom);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.flower__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: filter var(--duration-slow) var(--ease-silk);
+}
+
+.flower--interactive {
+  cursor: pointer;
+}
+
+.flower--interactive:focus-visible {
+  outline: 2px solid var(--color-pearl-dim);
+  outline-offset: 6px;
+  border-radius: var(--radius-pill);
+}
+
+/* Soft bloom-specific glow on hover / keyboard focus */
+.flower--interactive.flower--rose:hover .flower__svg,
+.flower--interactive.flower--rose:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 14px rgba(217, 116, 143, 0.75));
+}
+.flower--interactive.flower--tulip:hover .flower__svg,
+.flower--interactive.flower--tulip:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 14px rgba(214, 101, 154, 0.75));
+}
+.flower--interactive.flower--orchid:hover .flower__svg,
+.flower--interactive.flower--orchid:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 15px rgba(185, 143, 224, 0.8));
+}
+.flower--interactive.flower--dahlia:hover .flower__svg,
+.flower--interactive.flower--dahlia:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 15px rgba(224, 138, 76, 0.8));
+}
+.flower--interactive.flower--daisy:hover .flower__svg,
+.flower--interactive.flower--daisy:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 14px rgba(232, 184, 75, 0.75));
+}
+.flower--interactive.flower--daffodil:hover .flower__svg,
+.flower--interactive.flower--daffodil:focus-visible .flower__svg {
+  filter: drop-shadow(0 0 14px rgba(232, 162, 58, 0.8));
+}
+
+.flower--interactive:hover,
+.flower--interactive:focus-visible {
+  z-index: 5;
+}

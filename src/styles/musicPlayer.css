@@ -1,0 +1,96 @@
+.music-player {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.music-player__panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--shadow-ambient-md), var(--shadow-inset-sheen);
+}
+
+.music-player__title {
+  font-size: var(--fs-caption);
+  color: var(--color-pearl-dim);
+  letter-spacing: var(--tracking-mid);
+  white-space: nowrap;
+}
+
+.music-player__volume {
+  width: 90px;
+  accent-color: var(--color-rose);
+  cursor: pointer;
+}
+
+.music-player__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-gold));
+  color: var(--color-void);
+  box-shadow: var(--glow-rose-soft), var(--shadow-ambient-sm);
+  transition: box-shadow var(--duration-medium) var(--ease-silk);
+}
+
+.music-player__toggle:hover {
+  box-shadow: var(--glow-rose-strong), var(--shadow-ambient-sm);
+}
+
+.music-player__icon {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.music-player__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-rose);
+  opacity: 0.6;
+  animation: music-ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes music-ring-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-player__ring {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-player__title {
+    display: none;
+  }
+  .music-player__volume {
+    width: 64px;
+  }
+}

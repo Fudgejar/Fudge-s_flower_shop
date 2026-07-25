@@ -1,0 +1,33 @@
+.message {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-void-edge);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-ambient-sm);
+}
+
+@media (min-width: 768px) {
+  .message {
+    max-width: 540px;
+  }
+}
+
+.message__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.5vw + 0.8rem, 1.5rem);
+  color: var(--color-pearl);
+  line-height: 1.5;
+}
+
+.message__signature {
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mid);
+  color: var(--color-pearl-dim);
+}
