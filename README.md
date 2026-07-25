@@ -1,126 +1,165 @@
-<<<<<<< HEAD
-# 🌸 Fudge's flower shop
+# 🌸 Fudge's Flower Shop
 
 **A hand-arranged bouquet of love notes, made just for someone.**
 
-EverBloom is a premium, interactive digital bouquet built entirely with React and hand-crafted SVG artwork — no external illustrations, no stock icons, no audio files. Every petal, leaf, ribbon, and note is code. It's designed as a personal, giftable experience: a gentle "open me" landing screen that dissolves into a flower-by-flower reveal, with ten tappable blooms hiding ten personal reasons, a generative ambient piano soundtrack, and a closing "Forever" moment complete with confetti and a burst of floating hearts.
+Fudge's Flower Shop is a premium, interactive digital bouquet built entirely with React and hand-crafted SVG artwork — no external illustrations, no stock icons, no audio files. Every petal, leaf, ribbon, and note is code. It's designed as a personal, giftable experience: a gentle "open me" landing screen that dissolves into a flower-by-flower reveal, with ten tappable blooms hiding ten personal messages, a generative ambient piano soundtrack, and a closing "Forever" moment complete with confetti and a burst of floating hearts.
 
 Built as a showcase of interaction design, motion choreography, and accessible front-end engineering.
 
 ---
 
+# 🌐 Live Demo
+
+**Visit the live project here:**
+
+https://fudge-s-flower-shop.vercel.app
+
+---
+
 ## ✨ Features
 
-- **Cinematic two-screen reveal** — an elegant landing "gate" transitions into a fully choreographed bouquet growth animation (wrap → stems → leaves → baby's breath → blooms, each staggered in sequence).
-- **Ten hand-drawn SVG flower species** — roses, tulips, orchids, dahlias, daisies, daffodils, and baby's breath, each built from shared, reusable petal primitives rather than duplicated artwork.
-- **Interactive love notes** — every flower is clickable and opens a floating glassmorphism card containing a personal note, intelligently anchored beside the flower and clamped to stay within the viewport on any screen size.
-- **Generative ambient soundtrack** — a self-contained Web Audio API "piano" plays a soft, looping chord progression with no external audio file required. Never plays automatically; the listener always presses play first.
-- **Layered ambient effects** — twinkling stars, drifting petals, glowing particles, sparkles, and rising hearts sit quietly behind the scene throughout.
-- **Celebration moments** — a one-shot confetti drop once every flower has bloomed, and a "Forever ❤️" button that triggers a second burst of hearts and petals with a soft glow around the arrangement.
-- **Typewriter-revealed closing message**, followed by a second note once the line finishes.
-- **Fully responsive** — reflows gracefully from small phones to large desktop monitors, with dedicated breakpoints for short/landscape viewports.
-- **Accessible by design** — semantic landmarks and headings, full keyboard navigation, visible focus states, `aria-label`s on every interactive control, Escape-to-close and focus management on the note cards, and `prefers-reduced-motion` support throughout (including the typewriter effect).
+- Cinematic two-screen reveal with elegant transitions.
+- Ten handcrafted SVG flower species.
+- Interactive flowers that reveal heartfelt messages.
+- Smart glassmorphism message cards.
+- Generative ambient piano soundtrack using the Web Audio API.
+- Floating petals, stars, sparkles, glowing particles, and hearts.
+- Confetti celebration after every flower blooms.
+- "Forever ❤️" ending animation.
+- Typewriter closing message.
+- Fully responsive across desktop, tablet, and mobile.
+- Keyboard accessible with focus management and reduced-motion support.
 
 ---
 
-## 🛠 Technologies used
+## 🛠 Technologies Used
 
 | Technology | Purpose |
-|---|---|
-| [React 19](https://react.dev) | Component architecture & UI state |
-| [Vite](https://vite.dev) | Dev server & production build tooling |
-| [Framer Motion](https://motion.dev) | Enter/exit transitions, staggered choreography, gesture animations |
-| Hand-authored SVG | Every flower, leaf, ribbon, and wrap illustration |
-| Web Audio API | Generative ambient piano soundtrack (no audio files) |
-| Plain CSS (custom properties) | Design tokens, glassmorphism, layout, and all styling |
-| [Oxlint](https://oxc.rs) | Fast linting |
+|------------|---------|
+| React 19 | Component architecture & UI state |
+| Vite | Development server & production build |
+| Framer Motion | Animations & page transitions |
+| Hand-crafted SVG | Flowers, leaves, bouquet wrap & ribbon |
+| Web Audio API | Ambient piano soundtrack |
+| CSS3 | Styling & responsive layout |
+| Oxlint | Fast linting |
 
-No UI framework, animation-library-generated art, icon packs, or third-party audio assets are used — the entire visual and audio experience is generated in code.
+No UI framework, icon libraries, third-party artwork, or audio assets are used. Everything is generated directly in code.
 
 ---
 
-## 📁 Folder structure
+## 📁 Folder Structure
 
-```
-everbloom/
+```text
+Fudge-s_flower_shop/
 ├── public/
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── Bouquet.jsx          # The reveal screen: layout, timing, and orchestration
-│   │   ├── BouquetWrap.jsx      # Kraft-paper wrap + ribbon bow at the base
-│   │   ├── BurstEffects.jsx     # One-shot hearts/petals burst ("Forever" moment)
-│   │   ├── Confetti.jsx         # One-shot confetti drop (all blooms finished)
-│   │   ├── FloatingPetals.jsx   # Ambient background layer (stars, petals, sparkles, hearts)
-│   │   ├── Flower.jsx           # Shared bloom component — all 7 species + palettes
-│   │   ├── FlowerCard.jsx       # Floating glassmorphism note, smart-anchored to its flower
-│   │   ├── ForeverButton.jsx    # Pulsing closing call-to-action
-│   │   ├── Landing.jsx          # Entry screen with ripple CTA
-│   │   ├── Leaf.jsx             # Reusable leaf illustration
-│   │   ├── Message.jsx          # Second closing note
-│   │   ├── MusicPlayer.jsx      # Floating music control + generative piano synth
-│   │   ├── Stems.jsx            # Animated stem fan connecting the wrap to each bloom
-│   │   └── Typewriter.jsx       # Character-by-character text reveal
 │   ├── data/
-│   │   └── messages.js          # The ten love notes, one per flower
-│   ├── styles/                  # One stylesheet per component + shared tokens
-│   │   └── variables.css        # Design tokens: colors, type scale, spacing, motion
-│   ├── App.jsx                  # View switcher (landing ⇄ bouquet)
-│   └── main.jsx                 # React entry point
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
 ├── index.html
+├── package.json
 ├── vite.config.js
-└── package.json
+└── README.md
 ```
 
 ---
 
 ## 🚀 Installation
 
-**Prerequisites:** [Node.js](https://nodejs.org) 18 or newer, and npm.
+### Prerequisites
+
+- Node.js (v18 or newer)
+- npm
 
 ```bash
-# 1. Clone or download this repository
-git clone <your-repo-url>
-cd everbloom
+git clone https://github.com/Fudgejar/Fudge-s_flower_shop.git
 
-# 2. Install dependencies
+cd Fudge-s_flower_shop
+
 npm install
 
-# 3. Start the dev server
 npm run dev
 ```
 
-Vite will print a local URL (typically `http://localhost:5173`) — open it in your browser.
+The development server will start at:
 
-### Other scripts
-
-```bash
-npm run build     # Production build → dist/
-npm run preview   # Preview the production build locally
-npm run lint       # Run Oxlint
+```
+http://localhost:5173
 ```
 
 ---
 
-## 📸 Screenshots
+## 📦 Build
 
-> _Add screenshots or a short screen recording here once the project is deployed — e.g. the landing screen, the full bloom, an open flower note, and the "Forever" celebration._
+```bash
+npm run build
+```
 
-| Landing | In Full Bloom | Flower Note | Forever |
-|---|---|---|---|
-| _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
+---
+
+## 👀 Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+## 🧹 Lint
+
+```bash
+npm run lint
+```
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots or a GIF after deployment.
+
+Landing Page 
+<img width="908" height="443" alt="image" src="https://github.com/user-attachments/assets/6bc7b2e4-b567-4e9d-ba7e-83f47e6b2e25" />
+
+Bouquet Reveal
+<img width="959" height="446" alt="image" src="https://github.com/user-attachments/assets/e0c5d0b2-9b0f-4856-9c93-18f15b852b3a" />
+
+Flower Message
+<img width="959" height="449" alt="image" src="https://github.com/user-attachments/assets/952b08de-cd42-4125-804e-fda51e421162" />
+
+Forever Animation
+<img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/209a8c08-a1b3-4b51-9f3f-a1a1cc1e0adb" />
 
 ---
 
 ## 💌 Credits
 
-Designed and built by **[Your Name]**.
+Designed and developed by **Fudgejar**.
 
-- Flower illustrations, motion design, and generative soundtrack: original work, built from scratch in SVG, Framer Motion, and the Web Audio API.
-- Fonts: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) & [Jost](https://fonts.google.com/specimen/Jost) via Google Fonts.
-- Built with [React](https://react.dev) and [Vite](https://vite.dev).
+### Built With
+
+- React
+- Vite
+- Framer Motion
+- Web Audio API
+- Hand-crafted SVG artwork
+- CSS3
+
+Fonts:
+- Cormorant Garamond
+- Jost (Google Fonts)
 
 ---
 
-<p align="center">Made with 🌸 for someone worth the trouble.</p>
-=======
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+<p align="center">
+Made with 🌸 for someone worth the trouble.
+</p>
